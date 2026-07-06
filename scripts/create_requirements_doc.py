@@ -235,7 +235,7 @@ for heading, reqs in functional_sections.items():
 doc.add_heading("6. Non-Functional Requirements", level=1)
 add_table(doc, ["Category", "Requirement"], [
     ("Security", "Encrypt sensitive data at rest and in transit; PAN and financial identifiers must be masked in routine screens and logs."),
-    ("Privacy", "Collect only required personal data, provide consent capture, allow export and deletion workflows subject to legal retention constraints."),
+    ("Privacy", "Collect only required personal data, keep real PI and user portfolio data out of the repository, and store real local values only in ignored config/data files."),
     ("Availability", "Target 99.5 percent monthly availability for production once live, excluding planned maintenance."),
     ("Performance", "Dashboard summary should load within 3 seconds for typical portfolios; large imports should process asynchronously with visible progress."),
     ("Scalability", "Support growth from single-user portfolios to multi-member families with thousands of transactions and years of price history."),
@@ -413,6 +413,8 @@ add_bullets(doc, [
     "If the product moves beyond personal use or begins offering regulated investment advice commercially, required licensing and compliance review must be completed before launch.",
     "Tax outputs shall be labelled as estimates and shall show assumptions, data gaps, and financial year coverage.",
     "The product shall comply with applicable Indian privacy, data protection, cyber security, and financial data handling obligations.",
+    "The repository shall contain only code, sanitized fixtures, templates, and placeholder configuration; real PANs, policy numbers, account numbers, email addresses, tokens, documents, exports, reports, DuckDB files, and portfolio data shall be excluded.",
+    "Real local personal values shall be stored only in ignored local files such as config/app.local.toml, .env, or the private data folder.",
     "The system shall support configurable data retention and deletion policies for personal, financial, tax, import, audit, and document records, defaulting initially to the current Indian financial year.",
     "The first version shall not require a separate consent workflow for family members because the primary user is managing records for personal use."
 ])
@@ -428,7 +430,7 @@ add_table(doc, ["Epic", "Acceptance Criteria"], [
     ("Payment reminders", "A user receives configurable notifications before SIP and premium due dates and follow-up notifications when payments become overdue."),
     ("Tax summary", "Realized gains are grouped by PAN, financial year, asset class, and STCG/LTCG classification."),
     ("Reports", "A user can export portfolio summary, transaction ledger, capital gains estimate, and tax estimate reports with filters applied."),
-    ("Security", "PAN is masked by default; unauthorized users cannot access another investor portfolio; audit logs capture sensitive actions.")
+    ("Security", "PAN is masked by default; unauthorized users cannot access another investor portfolio; audit logs capture sensitive actions; real PI and user data are not committed to the repository.")
 ])
 
 doc.add_heading("13. Suggested Release Phasing", level=1)

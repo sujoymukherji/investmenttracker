@@ -381,10 +381,13 @@ def build_hld(architecture_png, ingestion_png, deployment_png):
     doc.add_heading("9. Security and Privacy", level=1)
     add_bullets(doc, [
         "Use secure password hashing, short-lived sessions/tokens, CSRF protection where relevant, and optional MFA.",
+        "Real personal information, PAN values, policy numbers, account numbers, email addresses, tokens, and portfolio data must never be committed to the repository.",
+        "Local PI-bearing values must live only in ignored local configuration files or the private data folder, for example config/app.local.toml, .env, or data/.",
         "Mask PAN, policy numbers and account identifiers in routine UI and logs; encrypt sensitive columns where practical.",
         "Encrypt traffic with TLS where remote access is enabled and encrypt the local data folder at rest using OS-level disk encryption or an application-managed encrypted archive.",
         "Use least-privilege service credentials and keep provider secrets outside source control.",
         "Validate file type and size, scan uploads where available, and never execute document content.",
+        "Only sanitized fixtures and placeholder config examples may be committed; generated exports from real data are private artifacts.",
         "Audit sign-in, sensitive-field reveal, upload, import commit, transaction edit/delete, report export and recommendation execution.",
         "Because Phase 1 is personal use, there is no family-member consent workflow; this decision must be revisited before multi-user use.",
     ])
@@ -826,6 +829,9 @@ tests/
     doc.add_heading("16. Security Implementation", level=1)
     add_bullets(doc, [
         "Use Argon2id password hashing and secure HTTP-only cookies or short-lived tokens.",
+        "Do not commit real PI, user data, provider tokens, local mailbox identifiers, account numbers, policy numbers, PANs, documents, exports, reports, or DuckDB files.",
+        "Use config/app.example.toml for structure only; real values must be read from ignored local files such as config/app.local.toml or .env.",
+        "Application startup must refuse to run in development mode if configured private data paths point inside a tracked source directory outside the approved ignored data folder.",
         "Store PAN fingerprint for uniqueness, encrypted PAN for reveal, and last four characters for display.",
         "Use application-level authorization on every investor-scoped query even in single-user Phase 1.",
         "Generate short-lived signed object URLs; do not expose raw object keys publicly.",
@@ -889,8 +895,12 @@ RETENTION_POLICY=current_indian_financial_year
 MF_PROVIDER_ORDER=mfapi,finapi,amfi
 MARKET_DATA_STALE_AFTER_DAYS=3
 DOCUMENT_MAX_SIZE_MB=25
+ALLOW_REAL_DATA_IN_REPOSITORY=false
 """)
-    doc.add_paragraph("Secrets such as passwords and API keys must be supplied through secret storage or environment injection and must not be committed.")
+    doc.add_paragraph(
+        "Secrets such as passwords and API keys must be supplied through ignored local config, secret storage or environment injection and must not be committed. "
+        "Tracked config files are examples only and must contain placeholders rather than real PI or portfolio data."
+    )
 
     doc.add_heading("21. Migration and Delivery Plan", level=1)
     add_numbered(doc, [
