@@ -1,0 +1,26 @@
+services:
+  investment-tracker:
+    build:
+      context: .
+    image: investment-tracker:local
+    container_name: investment-tracker
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+      APP_TIMEZONE: "${APP_TIMEZONE:-Asia/Kolkata}"
+      BASE_CURRENCY: "${BASE_CURRENCY:-INR}"
+      RETENTION_POLICY: "${RETENTION_POLICY:-current_indian_financial_year}"
+      DUCKDB_PATH: "${DUCKDB_PATH:-/app/data/investment_tracker.duckdb}"
+      DATA_DIR: "${DATA_DIR:-/app/data/files}"
+      EXPORT_DIR: "${EXPORT_DIR:-/app/data/exports}"
+      BACKUP_DIR: "${BACKUP_DIR:-/app/data/backups}"
+      DOCUMENT_MAX_SIZE_MB: "${DOCUMENT_MAX_SIZE_MB:-25}"
+      ALLOW_REAL_DATA_IN_REPOSITORY: "false"
+      PII_FINGERPRINT_KEY: "${PII_FINGERPRINT_KEY:-local-container-placeholder-change-me}"
+    volumes:
+      - type: bind
+        source: ${INVESTMENT_TRACKER_DATA_PATH:-./data}
+        target: /app/data
+    restart: unless-stopped

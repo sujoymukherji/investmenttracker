@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Investment Tracker</title>
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="mark">IT</span>
+          <div>
+            <strong>Investment Tracker</strong>
+            <span id="connectionState">Local workspace</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <button class="nav-item active" data-view="profiles" type="button">Profiles</button>
+          <button class="nav-item" data-view="investments" type="button" disabled>Investments</button>
+          <button class="nav-item" data-view="profile" type="button" disabled>Profile</button>
+          <button class="nav-item" data-view="transactions" type="button" disabled>Transactions</button>
+          <button class="nav-item" data-view="schedules" type="button" disabled>Schedules</button>
+          <button class="nav-item" data-view="research" type="button" disabled>Research</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="viewTitle">Profiles</h1>
+            <p id="viewMeta">Select or create a local profile</p>
+          </div>
+          <div class="top-actions">
+            <button id="refreshAll" class="ghost" type="button">Refresh</button>
+            <button id="showProfileForm" type="button">Create profile</button>
+            <button id="showInvestmentForm" type="button" class="hidden">Add investment</button>
+          </div>
+        </header>
+
+        <section id="message" class="message hidden" role="status"></section>
+
+        <section class="view active" id="view-profiles">
+          <div class="single-column">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Select Profile</h2>
+              </div>
+              <label>
+                Existing profiles
+                <select id="profileSelect"></select>
+              </label>
+              <button id="loadProfile" type="button">Load profile</button>
+              <div id="noProfileHint" class="notice">No profiles yet. Create one to start tracking investments.</div>
+            </section>
+
+            <section
+              id="profileFormPanel"
+              class="modal-overlay hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="profileFormTitle"
+            >
+              <div class="modal-panel">
+                <div class="section-title">
+                  <h2 id="profileFormTitle">Create Profile</h2>
+                  <button id="hideProfileForm" class="ghost" type="button">Close</button>
+                </div>
+                <form id="registrationForm" autocomplete="off">
+                  <label>
+                    Profile name
+                    <input name="profileName" required placeholder="Family portfolio" />
+                  </label>
+                  <div class="grid two">
+                    <label>
+                      Primary investor name
+                      <input name="primaryName" required placeholder="Primary investor" />
+                    </label>
+                    <label>
+                      Primary PAN
+                      <input name="primaryPan" required maxlength="10" placeholder="ABCDE1234F" />
+                    </label>
+                  </div>
+                  <div class="grid two">
+                    <label>
+                      Date of birth
+                      <input name="primaryDob" type="date" />
+                    </label>
+                    <label>
+                      Tax profile
+                      <select name="primaryTaxProfile">
+                        <option value="individual">Individual</option>
+                        <option value="senior_citizen">Senior citizen</option>
+                        <option value="minor">Minor</option>
+                      </select>
+                    </label>
+                  </div>
+                  <button type="submit">Submit</button>
+                </form>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-investments">
+          <div class="metric-grid wide">
+            <div class="metric">
+              <span>Total invested</span>
+              <strong id="totalInvested">0</strong>
+            </div>
+            <div class="metric">
+              <span>Current value</span>
+              <strong id="totalCurrent">0</strong>
+            </div>
+            <div class="metric">
+              <span>Unrealized PnL</span>
+              <strong id="totalPnl">0</strong>
+            </div>
+            <div class="metric">
+              <span>Holdings</span>
+              <strong id="holdingCount">0</strong>
+            </div>
+          </div>
+
+          <section id="investmentFormPanel" class="panel hidden">
+            <div class="section-title">
+              <h2>Add Investment</h2>
+              <button id="hideInvestmentForm" class="ghost" type="button">Close</button>
+            </div>
+            <form id="investmentForm" autocomplete="off">
+              <div class="grid two">
+                <label>Investor<select name="investor_id" data-select="investors" required></select></label>
+                <label>
+                  Asset type
+                  <select name="asset_class">
+                    <option value="mutual_fund">Mutual fund</option>
+                    <option value="stock">Stock</option>
+                    <option value="etf">ETF</option>
+                    <option value="ulip">ULIP</option>
+                    <option value="fixed_income">Fixed income</option>
+                    <option value="real_estate">Real estate</option>
+                    <option value="gold">Gold</option>
+                    <option value="cash">Cash</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </label>
+              </div>
+              <div class="grid two">
+                <label>Investment name<input name="name" required /></label>
+                <label>Provider / account<input name="provider_name" placeholder="Broker, AMC, insurer" /></label>
+              </div>
+              <div class="grid three">
+                <label>Symbol<input name="symbol" /></label>
+                <label>Exchange<input name="exchange" /></label>
+                <label>ISIN<input name="isin" /></label>
+              </div>
+              <div class="grid three">
+                <label>Invested amount<input name="invested_amount" type="number" step="0.01" value="0" /></label>
+                <label>Current value<input name="current_value" type="number" step="0.01" value="0" /></label>
+                <label>Quantity / units<input name="quantity" type="number" step="0.0001" value="1" /></label>
+              </div>
+              <div class="grid two">
+                <label>Purchase date<input name="purchase_date" type="date" /></label>
+                <label>Masked reference<input name="masked_reference" placeholder="XXXX0000" /></label>
+              </div>
+              <button type="submit">Save investment</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="section-title">
+              <h2>Consolidated Portfolio</h2>
+            </div>
+            <div id="portfolioList" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-profile">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="section-title">
+                <h2>Selected Profile</h2>
+              </div>
+              <div id="profileSummary" class="summary empty">No profile loaded</div>
+            </section>
+            <section class="panel">
+              <div class="section-title">
+                <h2>Family Details</h2>
+              </div>
+              <div id="familyList" class="card-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="view-transactions">
+          <section class="panel">
+            <div class="section-title">
+              <h2>Transaction Ledger</h2>
+              <form id="transactionFilter" class="inline-filter">
+                <label>From<input name="startDate" type="date" /></label>
+                <label>To<input name="endDate" type="date" /></label>
+                <button type="submit" class="ghost">Load</button>
+              </form>
+            </div>
+            <div id="transactionList" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-schedules">
+          <section class="panel">
+            <div class="section-title">
+              <h2>Upcoming SIP / Premium Schedules</h2>
+            </div>
+            <div id="scheduleList" class="table-wrap"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-research">
+          <section class="panel placeholder">
+            <h2>Market Research</h2>
+            <p>Research data collection and analytics will be added in a later iteration.</p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="profile.js"></script>
+  </body>
+</html>

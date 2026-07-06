@@ -1,0 +1,25 @@
+# Example only. Do not put real PI, tokens, PANs, account numbers, policy
+# numbers, email addresses, or real portfolio values in this file.
+
+[app]
+timezone = "Asia/Kolkata"
+base_currency = "INR"
+retention_policy = "current_indian_financial_year"
+
+[storage]
+duckdb_path = "./data/investment_tracker.duckdb"
+data_dir = "./data/files"
+export_dir = "./data/exports"
+backup_dir = "./data/backups"
+
+[market_data]
+mutual_fund_provider_order = ["mfapi", "finapi", "amfi"]
+market_data_stale_after_days = 3
+
+[documents]
+max_size_mb = 25
+
+[privacy]
+mask_pan_by_default = true
+allow_real_data_in_repository = false
+pii_fingerprint_key = "example-placeholder-change-in-local-config"

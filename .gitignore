@@ -1,0 +1,48 @@
+# Python / local tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local application data - must never be committed
+data/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.sqlite
+*.sqlite3
+
+# Local imports, exports, documents, reports, and backups
+imports/
+exports/
+reports/
+backups/
+*.csv
+*.xlsx
+*.xls
+*.pdf
+!inv-tracker-requirement.docx
+!output/doc/*.docx
+
+# Secrets and personal configuration
+.env
+.env.*
+!.env.example
+config/*.local.*
+config/*.secret.*
+config/*personal*
+config/*private*
+secrets/
+
+# Temporary/generated working files
+tmp/
+*.log
+~$*.docx
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
